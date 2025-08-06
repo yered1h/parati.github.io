@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>queso</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <style>
+    
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  background-color: transparent;
+  position: relative;
+}
+
+.pantalla-rosa {
+  background-color: #ffc0cb;
+  height: 100vh;
+  width: 100%;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 2.5s ease-in-out;
+}
+
+.encabezado {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px 30px;
+  border-radius: 15px;
+  font-size: 1.2em;
+  box-shadow: 0 0 15px rgba(0,0,0,0.15);
+  opacity: 0;
+}
+
+.texto-final {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 20px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 600px;
+  margin-bottom: 40px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  text-align: center;
+  font-size: 1em;
+  z-index: 2;
+}
+
+.boton-corazon {
+  margin-bottom: 20px;
+  background-color: #ff3366;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 50px;
+  font-size: 1em;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  cursor: pointer;
+  z-index: 3;
+}
+
+
+.corazon {
+  position: absolute;
+  width: 32px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 2; 
+}
+
+.corazon path {
+  fill: #ff3366;
+  stroke: none;
+}
+
+
+.pantalla-estrellas {
+  height: 100vh;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  opacity: 0;
+  transition: opacity 2.5s ease-in-out;
+  z-index: 2;
+  background-color: #000000;
+  overflow: hidden;
+}
+
+.pantalla-estrellas.mostrar {
+  display: flex;
+  opacity: 1;
+}
+
+.estrella {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background-color: white;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+.mensaje-estrellas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 1.3em;
+  text-align: center;
+  padding: 20px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+
+.contenedor {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 7;
+        }
+
+
+.corazonn {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            transform: rotate(-45deg);
+            transition: all 2s ease-in-out;
+            cursor: pointer;
+}
+
+.corazonn::before,
+.corazonn::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            border-radius: 50%;
+            transition: all 2s ease-in-out;
+}
+
+.corazonn::before {
+  top: -50px;
+  left: 0;
+}
+
+.corazonn::after {
+  top: 0;
+  left: 50px;
+}
+
+@keyframes encogimientoYCaida {
+  0% { transform: rotate(-45deg) scale(1); }
+  50% { transform: rotate(0) scale(0.1); border-radius: 50%; }
+  100% { transform: rotate(0) scale(0.1) translateY(3000px); border-radius: 50%; }
+}
+
+.mensaje, .contador {
+  font-size: 20px;
+  font-weight: bold;
+  color: darkred;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.encogiendo {
+  animation: encogimientoYCaida 2s forwards;
+}
+
+.mostrarMensaje {
+  opacity: 1;
+}
+
+  </style>
+</head>
+<body>
+
+
+<div class="pantalla-rosa" id="pantallaRosa">
+  <div class="encabezado" id="encabezado">
+    Hola talvez no te lo esperabas o talvez si ya lo sabias jsbdj
+    pero pues la persona que me gusta eres tu y se que ahorita estes un poquito mal
+    y esto no sirva de mucho jsjs solo no te alejes de mi yo si quiero ser tu amigo, y que esto sea por ahora un secreto sjsj
+  </div>
+
+  <div class="texto-final">
+    pero la verdad es muy admirable que lo quieras esperar a el 
+    no quiero dejar de ser tu amigo la verdad no se como salga esto 
+    pero es bonito que esperes y solo ames a una persona la verdad es muy admirable 
+  </div>
+
+  <button class="boton-corazon" onclick="mostrarEstrellas()">
+    💖 Presiona aquí
+  </button>
+</div>
+
+
+<div class="pantalla-estrellas" id="pantallaEstrellas">
+  <svg id="corazonFinal" viewBox="0 0 32 29.6"
+    style="position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+    cursor:pointer; width:60px; height:55px; z-index:3;">
+    <path fill="#ff3366"
+      d="M23.6,0c-3.4,0-6.4,2.1-7.6,5.2C14.8,2.1,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4
+      c0,9.3,16,21.2,16,21.2s16-11.9,16-21.2C32,3.8,28.2,0,23.6,0z" />
+  </svg>
+
+  <div class="mensaje-estrellas">
+    no dejes de ser mi amiga porfa :c, no quiero interferir mucho en tu vida ni tampoco hacerte sentir mal o precionada
+    talvez sirva de algo que lo sepas o talvez no tanto jsjs si quieres no me digas nada ni me contestes este y sigamos siendo amigos como lo hemos sido
+    si quires preciona el corazon de aqui abajito y depues el corazon rojo de en medio que saldra despues de este
+  </div>
+</div>
+
+
+  <script>
+    
+    gsap.to("#encabezado", {
+      opacity: 1,
+      y: 20,
+      duration: 2,
+      ease: "power2.out"
+    });
+
+    
+    const totalCorazones = 50;
+    for (let i = 0; i < totalCorazones; i++) {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "corazon");
+      svg.setAttribute("viewBox", "0 0 32 29.6");
+
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M23.6,0c-3.4,0-6.4,2.1-7.6,5.2C14.8,2.1,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.3,16,21.2,16,21.2s16-11.9,16-21.2C32,3.8,28.2,0,23.6,0z");
+      svg.appendChild(path);
+      document.body.appendChild(svg);
+
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight;
+      svg.style.left = `${x}px`;
+      svg.style.top = `${y}px`;
+
+      gsap.to(svg, {
+        scale: 1.3,
+        repeat: -1,
+        yoyo: true,
+        ease: "power1.inOut",
+        duration: 0.8 + Math.random()
+      });
+
+      gsap.to(svg, {
+        y: -30 + Math.random() * 60,
+        x: -30 + Math.random() * 60,
+        repeat: -1,
+        yoyo: true,
+        duration: 4 + Math.random() * 2,
+        ease: "sine.inOut"
+      });
+    }
+
+    function mostrarEstrellas() {
+      const corazones = document.querySelectorAll('.corazon');
+      gsap.to(corazones, {
+        opacity: 0,
+        duration: 2.5,
+        ease: "power2.inOut"
+      });
+
+      gsap.to("#pantallaRosa", {
+      opacity: 0,
+      duration: 2.8,
+      ease: "power2.inOut",
+      onComplete: () => {
+        document.getElementById("pantallaRosa").style.display = "none";
+        const fondo = document.getElementById("pantallaEstrellas");
+        fondo.style.display = "flex";
+        fondo.classList.add("mostrar");
+
+          gsap.to(fondo, {
+            backgroundColor: "#bbbbbb",
+            duration: 2,
+            delay: 0.5,
+            ease: "power2.inOut",
+            onComplete: () => {
+              gsap.to(fondo, {
+                backgroundColor: "#555555",
+                duration: 2.5,
+                ease: "power2.inOut",
+                onComplete: () => {
+                  gsap.to(fondo, {
+                    backgroundColor: "#000000",
+                    duration: 3,
+                    ease: "power2.inOut"
+                  });
+                }
+              });
+            }
+          });
+
+          crearEstrellas();
+        }
+      });
+    }
+
+    function crearEstrellas() {
+      const fondo = document.getElementById("pantallaEstrellas");
+      for (let i = 0; i < 150; i++) {
+        const estrella = document.createElement("div");
+        estrella.classList.add("estrella");
+        estrella.style.left = `${Math.random() * window.innerWidth}px`;
+        estrella.style.top = `${Math.random() * window.innerHeight}px`;
+        fondo.appendChild(estrella);
+
+        gsap.to(estrella, {
+          opacity: 0.2 + Math.random(),
+          duration: 1.5 + Math.random(),
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut"
+        });
+      }
+    }
+
+    
+  document.getElementById("corazonFinal").addEventListener("click", () => {
+    const corazon = document.getElementById("corazonFinal");
+
+    gsap.to(corazon, {
+      y: -window.innerHeight / 2 + 60,
+      scale: 1.5,
+      duration: 2,
+      ease: "power2.inOut",
+      onComplete: () => {
+        gsap.to(corazon.querySelector("path"), {
+          fill: "#ffffff",
+          duration: 1.5,
+          ease: "power2.inOut",
+          onComplete: () => {
+            document.getElementById("pantallaEstrellas").style.display = "none";
+            mostrarCorazonTransformable();
+          }
+        });
+      }
+    });
+  });
+
+  
+  function mostrarCorazonTransformable() {
+    const nuevoContenedor = document.createElement("div");
+    nuevoContenedor.className = "contenedor";
+    nuevoContenedor.innerHTML = `
+      <div class="corazonn" onclick="encogerCorazon()" onmouseover="mostrarMensaje()" onmouseout="ocultarMensaje()"></div>
+      <div class="mensaje" id="mensaje" style="opacity: 0;">
+          ¡holas! ❤️
+      </div>
+      <div class="mensaje" id="mensajeFinal">
+          la verdad si quiero intentarlo pero tambien quiero que tu seas feliz<br>
+          no necesito una respuesta o un talvez .<br>
+          si es un si bueno de intentarlo pero no luego luego puedes conocerme y puedes ver si de verdad quires estar conmigo<br>
+          y esperar a que el tiempo pase y cuado se de el momento funcionara<br>
+          yo se que es difil y puede que o talvez no quieras y no hay problema solo no dejes de ser mi amigo ❤️
+          seguira normal talvez con un pequeño cambio pero no te preocupes por eso no pasara nada si solo quieres ser mi amiga
+          y yo si quiero ser tu amigo
+      </div>
+      <div class="contador" id="contador"></div>
+    `;
+    document.body.appendChild(nuevoContenedor);
+  }
+
+  function encogerCorazon() {
+    document.querySelector(".corazonn").classList.add("encogiendo");
+
+    setTimeout(() => {
+      document.getElementById("mensajeFinal").classList.add("mostrarMensaje");
+      document.getElementById("contador").classList.add("mostrarMensaje");
+      iniciarContador();
+    }, 2000);
+  }
+
+  function mostrarMensaje() {
+    document.getElementById("mensaje").style.opacity = "1";
+  }
+
+  function ocultarMensaje() {
+    document.getElementById("mensaje").style.opacity = "0";
+  }
+
+ 
+
+
+
+
+   
+document.getElementById("corazonFinal").addEventListener("click", () => {
+  gsap.to("#corazonFinal", {
+    y: -window.innerHeight / 2 + 60,
+    scale: 1.5,
+    duration: 2,
+    ease: "power2.inOut",
+    onComplete: () => {
+     
+      console.log("Corazón llegó al centro ❤️");
+    }
+  });
+});
+
+  </script>
+</body>
+</html>
